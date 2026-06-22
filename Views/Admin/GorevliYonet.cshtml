@@ -1,0 +1,41 @@
+﻿@model List<HaberSitesi.Models.Kullanici>
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4 mb-4">
+    <div class="btn-group w-100 shadow-sm mb-4">
+        <a href="/Admin/HaberYonet" class="btn btn-outline-dark py-2">📰 Haberler</a>
+        <a href="/Admin/GorevliYonet" class="btn btn-dark py-2">👥 Görevliler</a>
+        <a href="/Admin/SaldiriLoglari" class="btn btn-outline-danger py-2 fw-bold">🛡️ SOC (Güvenlik Logları)</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 fw-bold">EDİTÖR LİSTESİ</h4>
+            <a href="/Admin/GorevliEkle" class="btn btn-primary btn-sm">+ Yeni Görevli Ekle</a>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead><tr><th>Kullanıcı Adı</th><th>Yetki</th><th class="text-end">İşlem</th></tr></thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td><strong>@user.KullaniciAdi</strong></td>
+                            <td><span class="badge bg-info text-dark">@user.Rol</span></td>
+                            <td class="text-end">
+                                @if (user.KullaniciAdi != "admin")
+                                {
+                                    <form asp-action="GorevliSil" asp-route-id="@user.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

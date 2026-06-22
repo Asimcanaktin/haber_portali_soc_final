@@ -1,0 +1,44 @@
+﻿@model List<HaberSitesi.Models.Haber>
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4 mb-4">
+    <div class="btn-group w-100 shadow-sm mb-4">
+        <a href="/Admin/HaberYonet" class="btn btn-dark py-2">📰 Haberler</a>
+        <a href="/Admin/GorevliYonet" class="btn btn-outline-dark py-2">👥 Görevliler</a>
+        <a href="/Admin/SaldiriLoglari" class="btn btn-outline-danger py-2 fw-bold">🛡️ SOC (Güvenlik Logları)</a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold mb-0">HABER MERKEZİ</h3>
+            <a href="/Admin/HaberEkle" class="btn btn-success fw-bold">✚ YENİ HABER YAYINLA</a>
+        </div>
+        <table class="table align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Görsel</th>
+                    <th>Başlık</th>
+                    <th>Kategori</th>
+                    <th class="text-center">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var haber in Model)
+                {
+                    <tr>
+                        <td><img src="@haber.ResimGorseli" class="rounded" style="width: 50px; height: 35px; object-fit: cover;"></td>
+                        <td class="fw-bold">@haber.Baslik</td>
+                        <td><span class="badge bg-secondary">@haber.Kategori.KategoriAdi</span></td>
+                        <td class="text-center">
+                            <form asp-action="HaberSil" asp-route-id="@haber.Id" method="post" onsubmit="return confirm('Silmek istediğine emin misin?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

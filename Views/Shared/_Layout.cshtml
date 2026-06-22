@@ -1,0 +1,222 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Haber Sitesi 2026</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #bbdefb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(90deg, #E30A17 0%, #E30A17 45%, #ffffff 100%);
+            border-bottom: 4px solid #E30A17;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+            .navbar-custom .nav-link {
+                color: #000000 !important;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 0 15px !important;
+            }
+
+                .navbar-custom .nav-link:hover {
+                    color: #E30A17 !important;
+                    transform: scale(1.1);
+                    transition: 0.2s;
+                }
+
+        .ticker-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #111;
+            color: #fff;
+            padding: 10px 0;
+            border-bottom: 2px solid #E30A17;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 40s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            margin-right: 60px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        @@keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .ataturk-portrait {
+            height: 65px;
+            width: 65px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #E30A17;
+            background-color: #fff;
+            padding: 2px;
+        }
+
+        .navbar-flag {
+            height: 35px;
+            width: auto;
+            margin-right: 12px;
+            border-radius: 4px;
+        }
+
+        .footer-custom {
+            background-color: #121212;
+            color: white;
+            margin-top: auto;
+            border-top: 5px solid #E30A17;
+        }
+
+        .admin-link {
+            font-size: 0.75rem;
+            color: #555;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .admin-link:hover {
+                color: #E30A17;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrapper shadow-sm">
+        <div class="ticker-content" id="ticker-live">
+            <span class="ticker-item text-warning">Piyasa verileri ve hava durumu güncelleniyor...</span>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-2">
+        <div class="container-fluid px-5">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-2 text-white" href="/">
+                <img src="/bayrak.jpg" alt="🇹🇷" class="navbar-flag"> HABER SİTESİ
+            </a>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="/Home/Kategori/1">GÜNDEM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Kategori/2">SPOR</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Kategori/3">TEKNOLOJİ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Kategori/4">EKONOMİ</a></li>
+
+                    @if (HttpContextAccessor.HttpContext.Session.GetString("AdminUser") == "admin")
+                    {
+                        <li class="nav-item"><a class="nav-link" style="color: #111 !important; border-bottom: 2px solid #111;" href="/Admin/SaldiriLoglari">SİBER LOGLAR (SOC)</a></li>
+                    }
+
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="text-end d-none d-lg-block me-3 text-dark">
+                        <small class="fw-bold d-block" style="font-size: 0.7rem; line-height: 1.2;">
+                            "Muhtaç olduğun kudret,<br>damarlarındaki asil kanda mevcuttur!"
+                        </small>
+                    </div>
+                    <img src="/ataturk.jpg" alt="Atatürk" class="ataturk-portrait shadow">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 flex-grow-1">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-custom pt-4 pb-2">
+        <div class="container text-center">
+            <div class="row align-items-center mb-3">
+                <div class="col-md-4 text-md-start">
+                    <h5 class="fw-bold mb-0 text-white">HABER SİTESİ 2026</h5>
+                    <p class="small text-secondary mb-0">Hızlı, Doğru, Tarafsız Habercilik</p>
+                </div>
+                <div class="col-md-4">
+                    <a href="/Home/Kunye" class="text-white fw-bold small mx-3 text-decoration-none border-bottom">KÜNYE</a>
+                    <a href="/Home/Iletisim" class="text-white fw-bold small mx-3 text-decoration-none border-bottom">İLETİŞİM</a>
+                </div>
+                <div class="col-md-4 text-md-end text-secondary fs-5">
+                    <i class="bi bi-facebook mx-2"></i><i class="bi bi-twitter-x mx-2"></i><i class="bi bi-instagram mx-2"></i>
+                </div>
+            </div>
+            <hr class="border-secondary my-2">
+            <div class="d-flex justify-content-between align-items-center px-3">
+                <p class="small text-secondary mb-0">&copy; 2026 - Tüm Hakları Saklıdır.</p>
+
+                @if (!string.IsNullOrEmpty(HttpContextAccessor.HttpContext.Session.GetString("AdminUser")))
+                {
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-danger me-2"><i class="bi bi-person-fill"></i> @HttpContextAccessor.HttpContext.Session.GetString("AdminUser")</span>
+                        <a href="/Admin/HaberYonet" class="btn btn-sm btn-outline-light fw-bold">PANEL</a>
+
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("AdminUser") == "admin")
+                        {
+                            <a href="/Admin/SaldiriLoglari" class="btn btn-sm btn-warning fw-bold ms-2 text-dark">SOC LOGLARI</a>
+                        }
+
+                        <a href="/Admin/Logout" class="btn btn-sm btn-danger ms-2"><i class="bi bi-power"></i></a>
+                    </div>
+                }
+                else
+                {
+                    <a href="/Admin/Login" class="admin-link">Yetkili Girişi</a>
+                }
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        async function fetchLiveData() {
+            try {
+                const weatherRes = await fetch("https://api.open-meteo.com/v1/forecast?latitude=36.8121,39.9334&longitude=34.6415,32.8597&current_weather=true");
+                const w = await weatherRes.json();
+                const finRes = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+                const f = await finRes.json();
+
+                const usdRate = (f.rates.TRY * 1.1).toFixed(2);
+                const eurRate = (usdRate * 1.08).toFixed(2);
+
+                const tickerHtml = `
+                    <span class="ticker-item text-success"><i class="bi bi-currency-dollar"></i> USD: ${usdRate}</span>
+                    <span class="ticker-item text-danger"><i class="bi bi-currency-euro"></i> EUR: ${eurRate}</span>
+                    <span class="ticker-item text-warning"><i class="bi bi-graph-up-arrow"></i> BIST 100: 12.450</span>
+                    <span class="ticker-item text-info"><i class="bi bi-cloud-sun"></i> MERSİN: ${w[0].current_weather.temperature}°C</span>
+                    <span class="ticker-item text-info"><i class="bi bi-brightness-high"></i> ANKARA: ${w[1].current_weather.temperature}°C</span>
+                `;
+                document.getElementById('ticker-live').innerHTML = tickerHtml + tickerHtml;
+            } catch (e) {
+                document.getElementById('ticker-live').innerHTML = '<span class="ticker-item">Veri akışı şu an sağlanamıyor...</span>';
+            }
+        }
+        fetchLiveData();
+        setInterval(fetchLiveData, 300000);
+    </script>
+</body>
+</html>

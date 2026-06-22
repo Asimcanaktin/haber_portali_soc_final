@@ -1,0 +1,98 @@
+﻿@model HaberSitesi.Models.Haber
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="container mt-2">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="card border-0 shadow-lg mb-5">
+                <img src="@Model.ResimGorseli" class="card-img-top" style="max-height: 400px; object-fit: cover;">
+                <div class="card-body p-5">
+                    <div class="mb-3">
+                        <span class="badge bg-danger fs-6">@Model.Kategori.KategoriAdi</span>
+                        <span class="text-muted ms-3 small"><i class="bi bi-clock"></i> 13 Nisan 2026</span>
+                    </div>
+                    <h1 class="fw-bold mb-4">@Model.Baslik</h1>
+                    <p class="lead text-secondary border-bottom pb-4">@Model.Ozet</p>
+
+                    <div class="mt-4" style="font-size: 1.1rem; line-height: 1.8;">
+                        @Html.Raw(Model.Icerik)
+                    </div>
+
+                    <hr class="mt-5" />
+                    <div class="mt-4 pb-5">
+                        <h4 class="fw-bold text-danger">YORUMLAR</h4>
+
+                        <div id="yorumListesi" class="mb-5">
+                            @if (Model.Yorumlar != null && Model.Yorumlar.Any())
+                            {
+                                foreach (var yorum in Model.Yorumlar.OrderByDescending(y => y.Tarih))
+                                {
+                                    <div class="bg-white p-3 rounded shadow-sm mb-3 border-start border-4 border-danger">
+                                        <div class="d-flex justify-content-between">
+                                            <strong class="text-dark">@yorum.KullaniciAdi</strong>
+                                            <small class="text-muted">@yorum.Tarih.ToString("dd.MM.yyyy HH:mm")</small>
+                                        </div>
+                                        <p class="mt-2 mb-0">@Html.Raw(yorum.Icerik)</p>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-muted">Bu habere henüz yorum yapılmamış. İlk yorumu sen yap!</p>
+                            }
+                        </div>
+
+
+                        <hr />
+                        <button type="button" onclick="dosSaldirisiYap()" class="btn btn-dark mt-3 w-100">
+                            ☠️ DoS Botnet Saldırısını Başlat (WAF Testi)
+                        </button>
+
+                        <script>
+                            function dosSaldirisiYap() {
+                                alert("Saldırı başlatılıyor! WAF kalkanı test edilecek...");
+
+                                // Arka planda görünmez bir form oluşturup doğrudan sunucuya fırlatıyoruz
+                                var form = document.createElement("form");
+                                form.method = "POST";
+                                form.action = "/Home/YorumYap";
+
+                                // Saldırgan Botun İmzası
+                                var inputKullanici = document.createElement("input");
+                                inputKullanici.type = "hidden";
+                                inputKullanici.name = "KullaniciAdi";
+                                inputKullanici.value = "SpamBot_777";
+                                form.appendChild(inputKullanici);
+
+                                // Spam İçerik
+                                var inputIcerik = document.createElement("input");
+                                inputIcerik.type = "hidden";
+                                inputIcerik.name = "Icerik";
+                                inputIcerik.value = "SİSTEM ŞİŞİRİLİYOR! Bu bir DoS saldırısıdır!";
+                                form.appendChild(inputIcerik);
+
+                                // Hangi habere saldırdığımızı URL'den alıyoruz (örn: /Home/Detay/5)
+                                var urlParts = window.location.href.split('/');
+                                var haberId = urlParts[urlParts.length - 1];
+
+                                var inputId = document.createElement("input");
+                                inputId.type = "hidden";
+                                inputId.name = "HaberId";
+                                inputId.value = haberId;
+                                form.appendChild(inputId);
+
+                                // Formu sayfaya ekle ve ateşle!
+                                document.body.appendChild(form);
+                                form.submit();
+                            }
+                        </script>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

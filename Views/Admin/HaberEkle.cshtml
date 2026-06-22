@@ -1,0 +1,42 @@
+﻿@model HaberSitesi.Models.Haber
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-success text-white fw-bold py-3">YENİ HABER GİRİŞİ</div>
+        <div class="card-body p-4">
+            <form asp-action="HaberEkle" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">Haber Başlığı</label>
+                    <input asp-for="Baslik" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">Haber Özeti (Kısa)</label>
+                    <textarea asp-for="Ozet" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold small">Kategori</label>
+                        <select asp-for="KategoriId" class="form-select" asp-items="ViewBag.Kategoriler"></select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold small">Haber Görseli Yükle</label>
+                        <input type="file" name="ResimDosyasi" class="form-control" accept="image/*" required />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">Haberin Tam İçeriği</label>
+                    <textarea asp-for="Icerik" class="form-control" rows="6" required></textarea>
+                </div>
+                <div class="d-flex justify-content-end mt-4">
+                    <a href="/Admin/HaberYonet" class="btn btn-secondary me-2">İptal</a>
+                    <button type="submit" class="btn btn-success fw-bold">SİSTEME YÜKLE VE YAYINLA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

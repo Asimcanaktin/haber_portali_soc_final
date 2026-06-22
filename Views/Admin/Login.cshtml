@@ -1,0 +1,20 @@
+﻿@{
+    Layout = "_Layout";
+}
+<div class="container mt-5" style="max-width: 400px;">
+    <div class="card border-0 shadow-lg mt-5">
+        <div class="card-body p-5 text-center">
+            <div class="mb-4"><i class="bi bi-shield-lock-fill text-danger" style="font-size: 3rem;"></i></div>
+            <h4 class="fw-bold mb-4">YETKİLİ GİRİŞİ</h4>
+            <form asp-action="Login" method="post">
+                <input type="text" name="username" class="form-control mb-3 py-2" placeholder="Kullanıcı Adı" required>
+                <input type="password" name="password" class="form-control mb-4 py-2" placeholder="Şifre" required>
+                <button type="submit" class="btn btn-danger w-100 py-2 fw-bold">SİSTEME GİRİŞ YAP</button>
+            </form>
+            @if (ViewBag.Hata != null)
+            {
+                <div class="text-danger small mt-3 fw-bold">@ViewBag.Hata</div>
+            }
+        </div>
+    </div>
+</div>

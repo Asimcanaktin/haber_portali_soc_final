@@ -1,0 +1,30 @@
+﻿@model HaberSitesi.Models.Kullanici
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white text-center fw-bold">YENİ GÖREVLİ KAYDI</div>
+        <div class="card-body p-4">
+            <form asp-action="GorevliEkle" method="post">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Kullanıcı Adı</label>
+                    <input asp-for="KullaniciAdi" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Şifre</label>
+                    <input asp-for="Sifre" type="password" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Yetki Rolü</label>
+                    <select asp-for="Rol" class="form-select">
+                        <option value="Editor">Editör (Haber Ekleyebilir)</option>
+                        <option value="Admin">Tam Yetkili Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-bold">KAYDI TAMAMLA</button>
+            </form>
+        </div>
+    </div>
+</div>

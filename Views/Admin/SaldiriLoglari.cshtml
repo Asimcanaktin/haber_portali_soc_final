@@ -1,0 +1,27 @@
+﻿@model List<HaberSitesi.Models.GuvenlikLog>
+
+<div class="container bg-white p-4 shadow rounded mt-4">
+    <h2 class="fw-bold text-danger mb-4 border-start border-5 border-danger ps-3">SİBER GÜVENLİK ANALİZ PANELİ (SOC)</h2>
+
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Tarih</th>
+                <th>Saldırı Tipi</th>
+                <th>IP Adresi</th>
+                <th>Saldırı Detayı</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td><span class="badge bg-danger">@log.SaldiriTipi</span></td>
+                    <td>@log.IPAdresi</td>
+                    <td><code class="text-dark">@log.Detay</code></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
